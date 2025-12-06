@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luzana – Handgjorda ljus</title>
+<style>
+
+  body {margin:0; font-family:Arial; background:#f0fff9; color:#222;}
+
+  header {background:#a8e6cf; padding:40px; text-align:center;}
+  h1 {margin:0; font-size:70px; color:#155843;}
+
+  /* SMALARE LAYOUT */
+  .wrapper {
+    max-width:700px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  .kassa {
+    position:fixed; top:0; left:0; right:0;
+    background:#2e8b57; color:white;
+    padding:25px; text-align:center;
+    font-size:45px; font-weight:bold; z-index:100;
+  }
+
+  nav {
+    text-align:center; padding:35px 0; background:#d4f4dd;
+  }
+  nav button {
+    font-size:40px; padding:25px 80px; margin:15px;
+    background:#2e8b57; color:white;
+    border:none; border-radius:40px;
+    cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,0.2); transition:0.3s;
+  }
+  nav button:hover {background:#1f633a; transform:scale(1.05);}
+  nav button.active {background:#155843;}
+
+  main {padding:120px 0 80px;}
+  h2 {font-size:55px; color:#2e8b57; text-align:center; margin:50px 0 30px;}
+
+  .tjejer {text-align:center; font-size:38px; margin:40px 0; color:#155843;}
+
+  .bildgrid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin:60px 0;
+  }
+  @media (max-width:900px) {
+    .bildgrid {grid-template-columns:1fr;}
+  }
+
+  .kvadrat {
+    width:100%; padding-bottom:100%; position:relative;
+    overflow:hidden; border-radius:40px;
+    border:12px solid #a8e6cf;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  }
+
+  .kvadrat img {
+    position:absolute; top:0; left:0;
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+
+  .val-section {margin:50px 0;}
+  .val h2 {font-size:50px;}
+
+  .val {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:25px;
+  }
+
+  .ruta {
+    background:white; border:10px solid #155843;
+    border-radius:35px; padding:35px;
+    text-align:center; font-size:38px;
+    cursor:pointer; transition:0.3s;
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+  }
+  .ruta:hover {background:#d4f4dd;}
+  .ruta.vald {background:#2e8b57; color:white;}
+
+  .addknapp, .swishknapp {
+    display:block; width:100%;
+    margin:60px auto; padding:40px 0;
+    font-size:45px; background:#2e8b57; color:white;
+    border:none; border-radius:40px; cursor:pointer;
+  }
+  .addknapp:hover, .swishknapp:hover {background:#1f633a;}
+  .swishknapp {background:#e91e63;}
+
+  #kvitto {
+    display:none; position:fixed; top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.95); color:white;
+    text-align:center; padding-top:120px;
+    font-size:40px; z-index:200;
+  }
+  #kvitto h2 {font-size:70px; color:#a8e6cf;}
+  .close {font-size:65px; cursor:pointer; margin-top:40px;}
+
+  footer {background:#a8e6cf; padding:60px; text-align:center; font-size:40px; color:#155843;}
+  .telefon {color:#155843; text-decoration:none; font-size:50px;}
+
+</style>
+</head>
+<body>
+
+<div class="kassa" id="kassa">Totalt: 178 kr</div>
+
+<header><h1>Luzana</h1></header>
+
+<nav>
+  <button onclick="visaSida('hem')" class="active">Hem</button>
+  <button onclick="visaSida('bestall')">Beställ ljus</button>
+</nav>
+
+<div class="wrapper">
+
+  <main id="hem">
+    <h2>Välkommen till Luzana!</h2>
+    <div class="tjejer">
+      Vi är fem tjejer som gör alla ljus för hand:<br><br>
+      <b>Lana • Doha • Alaa • Najah • Zouzan</b>
+    </div>
+
+    <p style="text-align:center; font-size:38px;">
+      Varje ljus 79 kr + 99 kr frakt<br>
+      Specialdoft/färg +2 kr per sak<br><br>
+      Klicka på "Beställ ljus" för att börja ♡
+    </p>
+
+    <div class="bildgrid">
+      <div class="kvadrat"><img src="1.jpg.jpeg"></div>
+      <div class="kvadrat"><img src="2.jpg.jpeg"></div>
+      <div class="kvadrat"><img src="3.jpg.jpeg"></div>
+      <div class="kvadrat"><img src="4.jpg (2).jpeg"></div>
+      <div class="kvadrat"><img src="5.jpg (2).jpeg"></div>
+      <div class="kvadrat"><img src="6.jpg (2).jpeg"></div>
+    </div>
+  </main>
+
+  <main id="bestall" style="display:none;">
+    <h2>Välj doft och färg</h2>
+    <p style="text-align:center; font-size:38px; margin-bottom:40px;">
+      Välj en doft och/eller färg → tryck "Lägg till ljus"
+    </p>
+
+    <div class="val-section">
+      <h2>Doft</h2>
+      <div class="val" id="dofter"></div>
+    </div>
+
+    <div class="val-section">
+      <h2>Färg</h2>
+      <div class="val" id="farger"></div>
+    </div>
+
+    <button class="addknapp" id="laggtill">Lägg till ljus i korgen</button>
+    <button class="swishknapp" id="swisha">Jag har swishat → visa kvitto!</button>
+  </main>
+
+</div>
+
+<div id="kvitto">
+  <h2>Tack för din beställning!</h2>
+  <div id="kvittoText" style="font-size:38px; line-height:1.8;"></div>
+  <div class="close" onclick="document.getElementById('kvitto').style.display='none'">×</div>
+</div>
+
+<footer>
+  Luzana – gjort med kärlek av Lana • Doha • Alaa • Najah • Zouzan<br><br>
+  <a href="tel:0720344789" class="telefon">Ring oss: 072-034 47 89</a>
+</footer>
+
+<script>
+
+function visaSida(sida) {
+  document.querySelectorAll('main').forEach(m => m.style.display='none');
+  document.getElementById(sida).style.display='block';
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+const dofter = ["Chocolate","Baby powder","Vanilla","Rose","Ylang ylang","Sweet orange","Peppermint","Eucalyptus","Chamomile","Lemongrass","Sandalwood","Lemon","Tea tree","Lavender","Cinnamon","Jasmine","Rosemary","Christmas green"];
+const farger = ["Sky blue","Pink","Purple blue","Yellow","Purple","Pale pink","Camel","Maroon","Coffee brown","Silver gray","Orchid violet","Ice blue","Ice green","Gold","Black","Orange","Olive green","Cherry","Pearl white","Green","Blue","Bright red"];
+
+dofter.forEach(d => {
+  let r=document.createElement('div');
+  r.className='ruta'; r.textContent=d;
+  r.onclick=()=>{document.querySelectorAll('#dofter .vald').forEach(x=>x.classList.remove('vald')); r.classList.add('vald');}
+  document.getElementById('dofter').appendChild(r);
+});
+
+farger.forEach(f => {
+  let r=document.createElement('div');
+  r.className='ruta'; r.textContent=f;
+  r.onclick=()=>{document.querySelectorAll('#farger .vald').forEach(x=>x.classList.remove('vald')); r.classList.add('vald');}
+  document.getElementById('farger').appendChild(r);
+});
+
+let lista = [], antal = 0, extra = 0;
+function uppdatera() {
+  let total = antal * 79 + 99 + extra;
+  document.getElementById('kassa').innerText = 'Totalt: ' + total + ' kr';
+}
+uppdatera();
+
+document.getElementById('laggtill').onclick = () => {
+  let doft = document.querySelector('#dofter .vald');
+  let farg = document.querySelector('#farger .vald');
+  if (!doft && !farg) return alert("Välj doft eller färg!");
+
+  let text = `Ljus ${antal+1}: `;
+  if (doft) { text += doft.textContent + " "; extra += 2; }
+  if (farg) { text += farg.textContent; extra += 2; }
+
+  lista.push(text.trim());
+  antal++;
+  document.querySelectorAll('.vald').forEach(x => x.classList.remove('vald'));
+  uppdatera();
+};
+
+document.getElementById('swisha').onclick = () => {
+  if (antal === 0) return alert("Inga ljus valda!");
+  let total = antal * 79 + 99 + extra;
+  let text = "<p>Tack för din beställning!</p><p>Du har beställt:</p>";
+  lista.forEach(l => text += `<p>• ${l}</p>`);
+  text += `<p><b>Totalt: ${total} kr</b></p><p>Swish: <b>123 321 17 36</b></p><p>Vi skickar snart ♡</p>`;
+  document.getElementById('kvittoText').innerHTML = text;
+  document.getElementById('kvitto').style.display = 'block';
+};
+
+document.getElementById('hem').style.display = 'block';
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
